@@ -1,0 +1,331 @@
+[
+  {
+    "name" : "26ai_ws",
+    "description" : null,
+    "tags" : null,
+    "version" : "7",
+    "layout" : "zeppelin",
+    "type" : "Default",
+    "snapshot" : false,
+    "isEditable" : true,
+    "isRunnable" : true,
+    "template" : "dsrgmn3y",
+    "templateConfig" : "{\"visualization\":{\"filters\":[{\"_id\":1583324064459,\"type\":\"styling\",\"enabled\":true,\"conditions\":{\"operator\":\"and\",\"conditions\":[{\"property\":\"hiddenConnection\",\"operator\":\"*\",\"value\":\"\"}]},\"component\":\"edge\",\"target\":\"edge\",\"properties\":{\"colors\":[\"rgba(0, 0, 0, 0.1)\"],\"style\":[\"dashed\"],\"legendTitle\":[\"Hidden Connection\"]}},{\"_id\":1590499315755,\"type\":\"aggregation\",\"enabled\":true,\"conditions\":{\"operator\":\"and\",\"conditions\":[]},\"component\":\"vertex\",\"target\":\"vertex\",\"properties\":{},\"aggregation\":[{\"source\":\"\",\"type\":\"average\"}]}],\"version\":4}}",
+    "paragraphs" : [
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
+        "title" : null,
+        "hasTitle" : false,
+        "message" : [
+          "%sql",
+          "",
+          "select distinct",
+          "full_names,",
+          "cust_id",
+          "from graph_table(moviestreams_pg",
+          "            match",
+          "            (v1 is customer) ( -[e is related where e.relationship = 'Friend']-> (v2 is customer where v2.first_name != 'Jim')) {1,3}",
+          "            where v1.first_name = 'Jim' and v1.last_name = 'Brown'",
+          "            columns (LISTAGG(v2.first_name ||' '|| v2.last_name, ', ') as full_names,",
+          "                        LISTAGG(v2.customer_id, ', ') as cust_id,",
+          "                    v1.first_name ||' '|| v1.last_name as source)",
+          "    )"
+        ],
+        "selectedVisualization" : "raw",
+        "visualizationConfig" : null,
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "startTime" : 1770948150803,
+          "endTime" : 1770948150924,
+          "interpreter" : "sql",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [
+            {
+              "message" : "{\"table\":\"FULL_NAMES\\tCUST_ID\\nJohn Doe\\t1\\nDavid Wilson\\t6\\nAlice Johnson\\t3\\nJohn Doe, Jane Smith\\t1, 2\"}",
+              "type" : "TABLE"
+            }
+          ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
+        "title" : null,
+        "hasTitle" : false,
+        "message" : [
+          "%sql",
+          "",
+          "INSERT INTO customers (customer_id, first_name, last_name, email, signup_date, has_sub)",
+          "VALUES",
+          "    (9, 'Jwan', 'Brown', 'Jwan.brown@example.com', SYSDATE, TRUE)"
+        ],
+        "selectedVisualization" : "raw",
+        "visualizationConfig" : null,
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "startTime" : 1770948154537,
+          "endTime" : 1770948154568,
+          "interpreter" : "sql",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [
+            {
+              "message" : "Query executed successfully. Affected rows : 1",
+              "type" : "TEXT"
+            }
+          ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
+        "title" : null,
+        "hasTitle" : false,
+        "message" : [
+          "%sql",
+          "",
+          "INSERT INTO customer_relationships (SOURCE_ID, TARGET_ID, RELATIONSHIP)",
+          "VALUES",
+          "    (9, 7, 'Cousin'),",
+          "    (7, 9, 'Cousin')"
+        ],
+        "selectedVisualization" : "raw",
+        "visualizationConfig" : null,
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "startTime" : 1770948157805,
+          "endTime" : 1770948157878,
+          "interpreter" : "sql",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [
+            {
+              "message" : "Query executed successfully. Affected rows : 2",
+              "type" : "TEXT"
+            }
+          ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
+        "title" : null,
+        "hasTitle" : false,
+        "message" : [
+          "%sql",
+          "select distinct",
+          "full_names,",
+          "cust_id",
+          "from graph_table(moviestreams_pg",
+          "            match",
+          "            (v1 is customer) ( -[e is related where e.relationship = 'Cousin']-> (v2 is customer where v2.first_name != 'Jim')) {1}",
+          "            where v1.first_name = 'Jim' and v1.last_name = 'Brown'",
+          "            columns (LISTAGG(v2.first_name ||' '|| v2.last_name, ', ') as full_names,",
+          "                        LISTAGG(v2.customer_id, ', ') as cust_id,",
+          "                    v1.first_name ||' '|| v1.last_name as source)",
+          "    )"
+        ],
+        "selectedVisualization" : "table",
+        "visualizationConfig" : null,
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "startTime" : 1770948162351,
+          "endTime" : 1770948162416,
+          "interpreter" : "sql",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [
+            {
+              "message" : "{\"table\":\"FULL_NAMES\\tCUST_ID\\nJwan Brown\\t9\"}",
+              "type" : "TABLE"
+            }
+          ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
+        "title" : null,
+        "hasTitle" : false,
+        "message" : [
+          "",
+          "%sql",
+          "SELECT *",
+          "FROM GRAPH_TABLE (moviestreams_pg",
+          "  MATCH (a IS customer)-[e IS related]->(b IS customer)",
+          "  COLUMNS (",
+          "    a.first_name AS from_name,",
+          "    b.first_name AS to_name,",
+          "    e.relationship AS rel",
+          "  )",
+          ")"
+        ],
+        "selectedVisualization" : "table",
+        "visualizationConfig" : null,
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "startTime" : 1770948167299,
+          "endTime" : 1770948167364,
+          "interpreter" : "sql",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [
+            {
+              "message" : "{\"table\":\"FROM_NAME\\tTO_NAME\\tREL\\nJim\\tJohn\\tFriend\\nJohn\\tJane\\tFriend\\nJim\\tAlice\\tFriend\\nJim\\tBob\\tBrother\\nDavid\\tBob\\tNeighbor\\nAlice\\tCharlie\\tColleague\\nJim\\tDavid\\tFriend\\nSuzy\\tJim\\tMarried\\nBob\\tJim\\tBrother\\nDavid\\tJim\\tFriend\\nAlice\\tJim\\tFriend\\nJohn\\tJim\\tFriend\\nJwan\\tJim\\tCousin\\nJim\\tSuzy\\tMarried\\nJim\\tJwan\\tCousin\"}",
+              "type" : "TABLE"
+            }
+          ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
+        "title" : null,
+        "hasTitle" : false,
+        "message" : [
+          "%pgql-pgx",
+          "",
+          "SELECT *",
+          "FROM GRAPH_TABLE (moviestreams_pg",
+          "  MATCH (a IS customer)-[e IS related]->(b IS customer)",
+          "  COLUMNS (",
+          "    a.first_name || ' ' || a.last_name AS source,",
+          "    b.first_name || ' ' || b.last_name AS target,",
+          "    e.relationship",
+          "  )",
+          ")"
+        ],
+        "selectedVisualization" : "visualization",
+        "visualizationConfig" : "[{\"visualization\":{\"ruleBasedStyles\":[{\"stylingEnabled\":true,\"visibilityEnabled\":true,\"aggregationEnabled\":true,\"modifierStyles\":{},\"style\":{\"dasharray\":\"5\",\"color\":\"rgba(0, 0, 0, 0.1)\"},\"properties\":{\"style\":[\"dashed\"]},\"_id\":1583324064459,\"target\":\"edge\",\"type\":\"styling\",\"conditions\":{\"operator\":\"and\",\"conditions\":[{\"property\":\"hiddenConnection\",\"operator\":\"*\",\"value\":\"\"}]},\"component\":\"edge\",\"legendTitle\":\"Hidden Connection\",\"_fromTemplate\":true},{\"_id\":\"-3c1f9907\",\"stylingEnabled\":true,\"visibilityEnabled\":true,\"target\":\"vertex\",\"conditions\":{\"operator\":\"and\",\"conditions\":[{\"property\":\"labels\",\"operator\":\"CONTAINS\",\"value\":\"CUSTOMER\"}]},\"component\":\"vertex\",\"style\":{\"color\":\"#CEC3BA\"},\"legendTitle\":\"CUSTOMER\",\"isDefaultRule\":true},{\"_id\":\"5b089f85\",\"stylingEnabled\":true,\"visibilityEnabled\":true,\"target\":\"edge\",\"conditions\":{\"operator\":\"and\",\"conditions\":[{\"property\":\"labels\",\"operator\":\"CONTAINS\",\"value\":\"RELATED\"}]},\"component\":\"edge\",\"style\":{\"color\":\"#8B8580\"},\"legendTitle\":\"RELATED\",\"isDefaultRule\":true}],\"displaySizeOnLoad\":24,\"graphAction\":{\"stack\":[{\"type\":\"group\",\"vertexIds\":[\"CUSTOMERS(6)\",\"CUSTOMERS(7)\",\"CUSTOMERS(4)\",\"CUSTOMERS(3)\",\"CUSTOMERS(9)\",\"CUSTOMERS(1)\",\"CUSTOMERS(2)\",\"CUSTOMERS(5)\",\"CUSTOMERS(8)\"],\"template\":null},{\"type\":\"ungroup\",\"vertexIds\":[\"group_CUSTOMERS(6)_CUSTOMERS(7)_CUSTOMERS(4)_CUSTOMERS(3)_CUSTOMERS(9)_CUSTOMERS(1)_CUSTOMERS(2)_CUSTOMERS(5)_CUSTOMERS(8)\"]}]},\"lastColumns\":[\"SOURCE\",\"TARGET\",\"RELATIONSHIP\"],\"version\":11}}]",
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "startTime" : 1770948199875,
+          "endTime" : 1770948200417,
+          "interpreter" : "pgql-pgx",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [
+            {
+              "message" : "{\"schema\":null,\"name\":\"MOVIESTREAMS_PG\",\"resultSetId\":\"pgql_7\",\"graph\":{\"vertices\":[{\"id\":\"CUSTOMERS(6)\",\"properties\":{\"CUSTOMER_ID\":6.0,\"LAST_NAME\":\"Wilson\",\"FIRST_NAME\":\"David\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(5)\",\"properties\":{\"CUSTOMER_ID\":5.0,\"LAST_NAME\":\"Davis\",\"FIRST_NAME\":\"Charlie\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(8)\",\"properties\":{\"CUSTOMER_ID\":8.0,\"LAST_NAME\":\"Brown\",\"FIRST_NAME\":\"Suzy\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(7)\",\"properties\":{\"CUSTOMER_ID\":7.0,\"LAST_NAME\":\"Brown\",\"FIRST_NAME\":\"Jim\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(9)\",\"properties\":{\"CUSTOMER_ID\":9.0,\"LAST_NAME\":\"Brown\",\"FIRST_NAME\":\"Jwan\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(2)\",\"properties\":{\"CUSTOMER_ID\":2.0,\"LAST_NAME\":\"Smith\",\"FIRST_NAME\":\"Jane\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(1)\",\"properties\":{\"CUSTOMER_ID\":1.0,\"LAST_NAME\":\"Doe\",\"FIRST_NAME\":\"John\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(4)\",\"properties\":{\"CUSTOMER_ID\":4.0,\"LAST_NAME\":\"Brown\",\"FIRST_NAME\":\"Bob\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(3)\",\"properties\":{\"CUSTOMER_ID\":3.0,\"LAST_NAME\":\"Johnson\",\"FIRST_NAME\":\"Alice\"},\"labels\":[\"CUSTOMER\"]}],\"edges\":[{\"id\":\"RELATED(9)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":9.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(6)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(7)\",\"properties\":{\"RELATIONSHIP\":\"Neighbor\",\"ID\":7.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(6)\",\"target\":\"CUSTOMERS(4)\"},{\"id\":\"RELATED(8)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":8.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(6)\"},{\"id\":\"RELATED(10)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":10.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(3)\"},{\"id\":\"RELATED(11)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":11.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(3)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(14)\",\"properties\":{\"RELATIONSHIP\":\"Cousin\",\"ID\":14.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(9)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(15)\",\"properties\":{\"RELATIONSHIP\":\"Cousin\",\"ID\":15.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(9)\"},{\"id\":\"RELATED(12)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":12.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(1)\"},{\"id\":\"RELATED(13)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":13.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(1)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(5)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":5.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(1)\",\"target\":\"CUSTOMERS(2)\"},{\"id\":\"RELATED(6)\",\"properties\":{\"RELATIONSHIP\":\"Colleague\",\"ID\":6.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(3)\",\"target\":\"CUSTOMERS(5)\"},{\"id\":\"RELATED(3)\",\"properties\":{\"RELATIONSHIP\":\"Brother\",\"ID\":3.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(4)\"},{\"id\":\"RELATED(4)\",\"properties\":{\"RELATIONSHIP\":\"Brother\",\"ID\":4.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(4)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(1)\",\"properties\":{\"RELATIONSHIP\":\"Married\",\"ID\":1.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(8)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(2)\",\"properties\":{\"RELATIONSHIP\":\"Married\",\"ID\":2.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(8)\"}],\"numResults\":15,\"graphName\":\"MOVIESTREAMS_PG\"},\"table\":\"SOURCE\\tTARGET\\tRELATIONSHIP\\nDavid Wilson\\tBob Brown\\tNeighbor\\nDavid Wilson\\tJim Brown\\tFriend\\nJwan Brown\\tJim Brown\\tCousin\\nSuzy Brown\\tJim Brown\\tMarried\\nJohn Doe\\tJane Smith\\tFriend\\nJohn Doe\\tJim Brown\\tFriend\\nAlice Johnson\\tCharlie Davis\\tColleague\\nAlice Johnson\\tJim Brown\\tFriend\\nBob Brown\\tJim Brown\\tBrother\\nJim Brown\\tDavid Wilson\\tFriend\\nJim Brown\\tJwan Brown\\tCousin\\nJim Brown\\tSuzy Brown\\tMarried\\nJim Brown\\tJohn Doe\\tFriend\\nJim Brown\\tAlice Johnson\\tFriend\\nJim Brown\\tBob Brown\\tBrother\"}",
+              "type" : "NETWORK"
+            }
+          ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      },
+      {
+        "row" : 0,
+        "col" : 0,
+        "sizeX" : 0,
+        "width" : 0,
+        "title" : null,
+        "hasTitle" : false,
+        "message" : [
+          "%pgql-pgx",
+          "",
+          "SELECT *",
+          "FROM GRAPH_TABLE (moviestreams_pg",
+          "  MATCH (a IS customer)-[e IS related]->(b IS customer)",
+          "  COLUMNS (",
+          "    a.first_name || ' ' || a.last_name AS source,",
+          "    b.first_name || ' ' || b.last_name AS target,",
+          "    e.relationship AS relationship_type",
+          "  )",
+          ")"
+        ],
+        "selectedVisualization" : "visualization",
+        "visualizationConfig" : "[{\"visualization\":{\"ruleBasedStyles\":[{\"stylingEnabled\":true,\"visibilityEnabled\":true,\"aggregationEnabled\":true,\"modifierStyles\":{},\"style\":{\"dasharray\":\"5\",\"color\":\"rgba(0, 0, 0, 0.1)\"},\"properties\":{\"style\":[\"dashed\"]},\"_id\":1583324064459,\"target\":\"edge\",\"type\":\"styling\",\"conditions\":{\"operator\":\"and\",\"conditions\":[{\"property\":\"hiddenConnection\",\"operator\":\"*\",\"value\":\"\"}]},\"component\":\"edge\",\"legendTitle\":\"Hidden Connection\",\"_fromTemplate\":true},{\"stylingEnabled\":true,\"visibilityEnabled\":true,\"aggregationEnabled\":true,\"modifierStyles\":{},\"style\":{\"dasharray\":\"5\",\"color\":\"rgba(0, 0, 0, 0.1)\"},\"properties\":{\"style\":[\"dashed\"]},\"_id\":1583324064459,\"target\":\"edge\",\"type\":\"styling\",\"conditions\":{\"operator\":\"and\",\"conditions\":[{\"property\":\"hiddenConnection\",\"operator\":\"*\",\"value\":\"\"}]},\"component\":\"edge\",\"legendTitle\":\"Hidden Connection\",\"_fromTemplate\":true},{\"_id\":\"-3c1f9907\",\"stylingEnabled\":true,\"visibilityEnabled\":true,\"target\":\"vertex\",\"conditions\":{\"operator\":\"and\",\"conditions\":[{\"property\":\"labels\",\"operator\":\"CONTAINS\",\"value\":\"CUSTOMER\"}]},\"component\":\"vertex\",\"style\":{\"color\":\"#CEC3BA\"},\"legendTitle\":\"CUSTOMER\",\"isDefaultRule\":true},{\"_id\":\"5b089f85\",\"stylingEnabled\":true,\"visibilityEnabled\":true,\"target\":\"edge\",\"conditions\":{\"operator\":\"and\",\"conditions\":[{\"property\":\"labels\",\"operator\":\"CONTAINS\",\"value\":\"RELATED\"}]},\"component\":\"edge\",\"style\":{\"color\":\"#8B8580\"},\"legendTitle\":\"RELATED\",\"isDefaultRule\":true}],\"displaySizeOnLoad\":24,\"lastColumns\":[\"SOURCE\",\"TARGET\",\"RELATIONSHIP_TYPE\"],\"version\":11}}]",
+        "hideCode" : false,
+        "hideResult" : false,
+        "hideGutter" : true,
+        "hideVizConfig" : false,
+        "hideInIFrame" : false,
+        "enabled" : true,
+        "forms" : "[]",
+        "result" : {
+          "startTime" : 1770948216536,
+          "endTime" : 1770948217077,
+          "interpreter" : "pgql-pgx",
+          "taskStatus" : "SUCCESS",
+          "status" : "SUCCESS",
+          "results" : [
+            {
+              "message" : "{\"schema\":null,\"name\":\"MOVIESTREAMS_PG\",\"resultSetId\":\"pgql_8\",\"graph\":{\"vertices\":[{\"id\":\"CUSTOMERS(6)\",\"properties\":{\"CUSTOMER_ID\":6.0,\"LAST_NAME\":\"Wilson\",\"FIRST_NAME\":\"David\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(5)\",\"properties\":{\"CUSTOMER_ID\":5.0,\"LAST_NAME\":\"Davis\",\"FIRST_NAME\":\"Charlie\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(8)\",\"properties\":{\"CUSTOMER_ID\":8.0,\"LAST_NAME\":\"Brown\",\"FIRST_NAME\":\"Suzy\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(7)\",\"properties\":{\"CUSTOMER_ID\":7.0,\"LAST_NAME\":\"Brown\",\"FIRST_NAME\":\"Jim\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(9)\",\"properties\":{\"CUSTOMER_ID\":9.0,\"LAST_NAME\":\"Brown\",\"FIRST_NAME\":\"Jwan\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(2)\",\"properties\":{\"CUSTOMER_ID\":2.0,\"LAST_NAME\":\"Smith\",\"FIRST_NAME\":\"Jane\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(1)\",\"properties\":{\"CUSTOMER_ID\":1.0,\"LAST_NAME\":\"Doe\",\"FIRST_NAME\":\"John\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(4)\",\"properties\":{\"CUSTOMER_ID\":4.0,\"LAST_NAME\":\"Brown\",\"FIRST_NAME\":\"Bob\"},\"labels\":[\"CUSTOMER\"]},{\"id\":\"CUSTOMERS(3)\",\"properties\":{\"CUSTOMER_ID\":3.0,\"LAST_NAME\":\"Johnson\",\"FIRST_NAME\":\"Alice\"},\"labels\":[\"CUSTOMER\"]}],\"edges\":[{\"id\":\"RELATED(9)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":9.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(6)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(7)\",\"properties\":{\"RELATIONSHIP\":\"Neighbor\",\"ID\":7.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(6)\",\"target\":\"CUSTOMERS(4)\"},{\"id\":\"RELATED(8)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":8.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(6)\"},{\"id\":\"RELATED(10)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":10.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(3)\"},{\"id\":\"RELATED(11)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":11.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(3)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(14)\",\"properties\":{\"RELATIONSHIP\":\"Cousin\",\"ID\":14.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(9)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(15)\",\"properties\":{\"RELATIONSHIP\":\"Cousin\",\"ID\":15.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(9)\"},{\"id\":\"RELATED(12)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":12.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(1)\"},{\"id\":\"RELATED(13)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":13.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(1)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(5)\",\"properties\":{\"RELATIONSHIP\":\"Friend\",\"ID\":5.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(1)\",\"target\":\"CUSTOMERS(2)\"},{\"id\":\"RELATED(6)\",\"properties\":{\"RELATIONSHIP\":\"Colleague\",\"ID\":6.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(3)\",\"target\":\"CUSTOMERS(5)\"},{\"id\":\"RELATED(3)\",\"properties\":{\"RELATIONSHIP\":\"Brother\",\"ID\":3.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(4)\"},{\"id\":\"RELATED(4)\",\"properties\":{\"RELATIONSHIP\":\"Brother\",\"ID\":4.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(4)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(1)\",\"properties\":{\"RELATIONSHIP\":\"Married\",\"ID\":1.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(8)\",\"target\":\"CUSTOMERS(7)\"},{\"id\":\"RELATED(2)\",\"properties\":{\"RELATIONSHIP\":\"Married\",\"ID\":2.0},\"labels\":[\"RELATED\"],\"source\":\"CUSTOMERS(7)\",\"target\":\"CUSTOMERS(8)\"}],\"numResults\":15,\"graphName\":\"MOVIESTREAMS_PG\"},\"table\":\"SOURCE\\tTARGET\\tRELATIONSHIP_TYPE\\nDavid Wilson\\tBob Brown\\tNeighbor\\nDavid Wilson\\tJim Brown\\tFriend\\nJwan Brown\\tJim Brown\\tCousin\\nSuzy Brown\\tJim Brown\\tMarried\\nJohn Doe\\tJane Smith\\tFriend\\nJohn Doe\\tJim Brown\\tFriend\\nAlice Johnson\\tCharlie Davis\\tColleague\\nAlice Johnson\\tJim Brown\\tFriend\\nBob Brown\\tJim Brown\\tBrother\\nJim Brown\\tDavid Wilson\\tFriend\\nJim Brown\\tJwan Brown\\tCousin\\nJim Brown\\tSuzy Brown\\tMarried\\nJim Brown\\tJohn Doe\\tFriend\\nJim Brown\\tAlice Johnson\\tFriend\\nJim Brown\\tBob Brown\\tBrother\"}",
+              "type" : "NETWORK"
+            }
+          ],
+          "forms" : "[]"
+        },
+        "relations" : [ ],
+        "dynamicFormParams" : "{}"
+      }
+    ]
+  }
+]
